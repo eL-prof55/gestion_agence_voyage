@@ -58,10 +58,10 @@ Mot de passe oublié : créer `MboaTrip.Serveur/reinitialisation.json` (voir `Re
 | Membre | Module | Branche |
 |---|---|---|
 | Membre 1 – Fabila (chef de projet) | Base, sécurité, connexion, navigation | `main` |
-| Membre 2 | Billetterie, clients, fidélité | `module-billetterie` |
-| Membre 3 | Caisses, départs, planning, personnel | `module-caisses-planning` |
-| Membre 4 | Flotte, réparations, terrain, GPS | `module-flotte-gps` |
-| Membre 5 | Réception, rapports, alertes, assistant IA | `module-reception-rapports` |
+| Membre 2 -alima prof | Billetterie, clients, fidélité | `module-billetterie` |
+| Membre 3 -daniella | Caisses, départs, planning, personnel | `module-caisses-planning` |
+| Membre 4 - tankou | Flotte, réparations, terrain, GPS | `module-flotte-gps` |
+| Membre 5 -nero | Réception, rapports, alertes, assistant IA | `module-reception-rapports` |
 
 Chaque module contient sa partie dans `MboaTrip.Commun`, `MboaTrip.Serveur/Fonctionnalites` et `MboaTrip.Postes/Ecrans`.
 
