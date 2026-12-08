@@ -1,0 +1,9 @@
+bin/
+obj/
+.vs/
+*.user
+MboaTrip.Serveur/appsettings.Production.json
+MboaTrip.Serveur/DocumentsProteges/
+MboaTrip.Serveur/appsettings.json
+MboaTrip.Serveur/Sauvegardes/
+MboaTrip.Serveur/reinitialisation.json
