@@ -1,4 +1,4 @@
-using System.Windows;
+﻿using System.Windows;
 using System.Windows.Controls;
 using System.Windows.Input;
 using MboaTrip.Commun.Roles;
@@ -147,6 +147,10 @@ public class FenetreDeLEspace : Window
         employe.Children.Add(role);
         DockPanel.SetDock(employe, Dock.Right);
         barre.Children.Add(employe);
+
+        var voyantDuServeur = new VoyantDuServeur(theme) { Margin = new Thickness(0, 0, 18, 0) };
+        DockPanel.SetDock(voyantDuServeur, Dock.Right);
+        barre.Children.Add(voyantDuServeur);
 
         titreDeLaPage.VerticalAlignment = VerticalAlignment.Center;
         barre.Children.Add(titreDeLaPage);
