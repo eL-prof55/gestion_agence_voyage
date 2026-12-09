@@ -27,6 +27,11 @@ Aucun poste ne se connecte directement à MySQL : tout passe par le serveur, ave
 - **Rapports** : rapports du jour, du mois ou d'une période en PDF et par e-mail, rentabilité par bus, Agency Watch.
 - **Assistant IA** : répond aux questions selon le rôle.
 - **Sécurité** : mots de passe hachés, blocage après plusieurs échecs, code à 6 chiffres, sauvegardes chiffrées, journal des actions.
+- **Confort de travail** : voyant de l'état du serveur, recherche dans le menu (Ctrl+F), page « Mon profil », export des ventes vers Excel.
+
+## Documentation
+
+Toute la documentation est dans le dossier [`docs/`](docs/README.md) : architecture, rôles et menus, base de données, configuration, sécurité, guide de chaque rôle et FAQ.
 
 ## Rôles
 
@@ -58,10 +63,10 @@ Mot de passe oublié : créer `MboaTrip.Serveur/reinitialisation.json` (voir `Re
 | Membre | Module | Branche |
 |---|---|---|
 | Membre 1 – Fabila (chef de projet) | Base, sécurité, connexion, navigation | `main` |
-| Membre 2 -alima prof | Billetterie, clients, fidélité | `module-billetterie` |
-| Membre 3 -daniella | Caisses, départs, planning, personnel | `module-caisses-planning` |
-| Membre 4 - tankou | Flotte, réparations, terrain, GPS | `module-flotte-gps` |
-| Membre 5 -nero | Réception, rapports, alertes, assistant IA | `module-reception-rapports` |
+| Membre 2 | Billetterie, clients, fidélité | `module-billetterie` |
+| Membre 3 | Caisses, départs, planning, personnel | `module-caisses-planning` |
+| Membre 4 | Flotte, réparations, terrain, GPS | `module-flotte-gps` |
+| Membre 5 | Réception, rapports, alertes, assistant IA | `module-reception-rapports` |
 
 Chaque module contient sa partie dans `MboaTrip.Commun`, `MboaTrip.Serveur/Fonctionnalites` et `MboaTrip.Postes/Ecrans`.
 
