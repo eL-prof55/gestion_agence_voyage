@@ -62,6 +62,7 @@ public static class MenuDeLEspace
     public const string LibelleAssistant = "Assistant IA";
     public const string LibelleMaSecurite = "Ma sécurité";
     public const string LibelleMonProfil = "Mon profil";
+    public const string LibelleExportDesVentes = "Export des ventes (Excel)";
     public const string LibelleSecuriteDeLAgence = "Sécurité de l'agence";
 
     public static IReadOnlyList<EntreeDuMenu> EntreesPourLEspace(EspaceDeTravail espace)
