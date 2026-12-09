@@ -2,7 +2,7 @@
 
 ## Avant le départ
 1. **Mon planning** : voir ses prochaines missions.
-2. **Ma mission du jour** : faire le contrôle avant départ (pneus, freins, carburant, documents).
+2. **Ma mission du jour** : faire le contrôle avant départ (propreté, trousse de secours, extincteur, ceintures, pneus, phares, fuites…).
 
 ## Pendant le voyage
 - **Ma route** : la carte du trajet (par exemple Yaoundé → Douala), la durée prévue et les radars. Le simulateur montre le voyage et prévient en cas d'excès de vitesse.
