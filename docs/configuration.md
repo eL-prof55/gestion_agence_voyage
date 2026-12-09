@@ -4,16 +4,22 @@ Copier `MboaTrip.Serveur/appsettings.Exemple.json` en `appsettings.json` et remp
 
 | Réglage | Rôle |
 |---|---|
-| `ConnectionStrings` | Connexion à MySQL (voir [installation-mysql.md](installation-mysql.md)) |
+| `BaseDeDonnees:ChaineDeConnexion` | Connexion à MySQL (voir [installation-mysql.md](installation-mysql.md)) |
 | `Jeton:CleSecrete` | Clé qui signe les jetons de connexion, 64 caractères aléatoires |
+| `Jeton:DureeDeValiditeEnHeures` | Durée d'une session avant de devoir se reconnecter |
+| `Securite:NombreMaximumDEchecs` et `DureeDuBlocageEnMinutes` | Blocage d'un compte après trop d'erreurs de mot de passe |
+| `Securite:DoubleAuthentificationObligatoirePour` | Rôles qui doivent activer le code à 6 chiffres |
+| `Securite:CleDesDocuments` | Clé qui chiffre les photos de CNI et les sauvegardes |
 | `PremierAdministrateur:Identifiant` | Identifiant du premier administrateur créé sur une base vide |
 | `PremierAdministrateur:MotDePasseTemporaire` | 12 caractères minimum, à changer à la première connexion |
-| `Securite:CleDesDocuments` | Clé qui chiffre les photos de CNI et les sauvegardes |
-| `Securite:DoubleAuthentificationObligatoirePour` | Rôles qui doivent activer le code à 6 chiffres |
+| `Gps` | Vitesse limite hors agglomération, tolérance, délai avant l'alerte « GPS silencieux » |
 | `AssistantIA:CleApi` | Clé de l'API Claude pour l'assistant (facultatif) |
-| `Sauvegardes:Dossier` et `Heure` | Où et quand faire la sauvegarde chiffrée |
-| `Emails` | Serveur SMTP pour envoyer les rapports (facultatif) |
-| `DonneesDeDemonstration:Activer` | Remplir la base avec des exemples |
+| `Sauvegardes` | Dossier, heure, durée de conservation et chemin de `mysqldump` |
+| `Email` | Serveur SMTP pour envoyer les rapports (facultatif) |
+| `Rapports` | Heure du rapport journalier, envoi automatique |
+| `AgencyWatch` | Surveillance automatique et intervalle entre deux vérifications |
+| `Kestrel` | Adresse et port du serveur (5080 par défaut) |
+| `DonneesDeDemonstration:AjouterLaFlotteDExemple` | `false` pour ne pas remplir la base avec des exemples |
 
 Générer une clé aléatoire dans PowerShell :
 ```powershell
