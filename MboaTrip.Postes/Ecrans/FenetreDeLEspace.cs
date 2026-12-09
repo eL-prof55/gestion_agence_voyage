@@ -18,6 +18,8 @@ public class FenetreDeLEspace : Window
     private readonly TextBlock titreDeLaPage;
     private readonly Button boutonRetour;
     private readonly List<Button> boutonsDuMenu = [];
+    private readonly TextBox champDeRecherche = new() { Height = 38, FontSize = 14, Padding = new Thickness(8, 6, 8, 6) };
+    private readonly TextBlock aucunePageTrouvee = new() { Text = "Aucune page ne correspond.", FontSize = 13, Margin = new Thickness(26, 4, 16, 8), Visibility = Visibility.Collapsed };
 
     public bool LEmployeSEstDeconnecte { get; private set; }
 
@@ -95,6 +97,15 @@ public class FenetreDeLEspace : Window
         boutonChangerDEspace.Click += (expediteur, evenement) => Close();
         hautDuMenu.Children.Add(boutonChangerDEspace);
 
+        TextBlock etiquetteDeLaRecherche = FabriqueDeControles.Texte("🔍 Rechercher une page", 12, theme.TexteDiscret);
+        etiquetteDeLaRecherche.Margin = new Thickness(18, 0, 16, 4);
+        hautDuMenu.Children.Add(etiquetteDeLaRecherche);
+        champDeRecherche.Margin = new Thickness(16, 0, 16, 12);
+        champDeRecherche.TextChanged += (expediteur, evenement) => FiltrerLeMenu();
+        hautDuMenu.Children.Add(champDeRecherche);
+        aucunePageTrouvee.Foreground = theme.TexteDiscret;
+        hautDuMenu.Children.Add(aucunePageTrouvee);
+
         foreach (EntreeDuMenu entree in MenuDeLEspace.EntreesPourLEspace(espace))
         {
             Button boutonDuMenu = FabriqueDeControles.Bouton(entree.Libelle, theme, estPrincipal: false);
@@ -129,6 +140,20 @@ public class FenetreDeLEspace : Window
             Content = hautDuMenu
         });
         return menu;
+    }
+
+    private void FiltrerLeMenu()
+    {
+        string recherche = champDeRecherche.Text;
+        int nombreDePagesVisibles = 0;
+        foreach (Button bouton in boutonsDuMenu)
+        {
+            bool estVisible = RechercheDansLeMenu.LeLibelleCorrespond((string)bouton.Content, recherche);
+            bouton.Visibility = estVisible ? Visibility.Visible : Visibility.Collapsed;
+            if (estVisible)
+                nombreDePagesVisibles++;
+        }
+        aucunePageTrouvee.Visibility = nombreDePagesVisibles == 0 ? Visibility.Visible : Visibility.Collapsed;
     }
 
     private UIElement CreerLaBarreDuHaut()
