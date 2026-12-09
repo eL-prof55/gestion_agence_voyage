@@ -68,6 +68,12 @@ public class FenetreDeLEspace : Window
                 evenement.Handled = true;
                 await RevenirEnArriereAsync();
             }
+            else if (evenement.Key == Key.F && Keyboard.Modifiers == ModifierKeys.Control)
+            {
+                evenement.Handled = true;
+                champDeRecherche.Focus();
+                champDeRecherche.SelectAll();
+            }
         };
         PreviewMouseUp += async (expediteur, evenement) =>
         {
@@ -98,7 +104,7 @@ public class FenetreDeLEspace : Window
         boutonChangerDEspace.Click += (expediteur, evenement) => Close();
         hautDuMenu.Children.Add(boutonChangerDEspace);
 
-        TextBlock etiquetteDeLaRecherche = FabriqueDeControles.Texte("🔍 Rechercher une page", 12, theme.TexteDiscret);
+        TextBlock etiquetteDeLaRecherche = FabriqueDeControles.Texte("🔍 Rechercher une page (Ctrl+F)", 12, theme.TexteDiscret);
         etiquetteDeLaRecherche.Margin = new Thickness(18, 0, 16, 4);
         hautDuMenu.Children.Add(etiquetteDeLaRecherche);
         champDeRecherche.Margin = new Thickness(16, 0, 16, 12);
