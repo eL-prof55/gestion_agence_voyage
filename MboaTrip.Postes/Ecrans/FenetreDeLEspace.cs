@@ -18,6 +18,7 @@ public class FenetreDeLEspace : Window
     private readonly TextBlock titreDeLaPage;
     private readonly Button boutonRetour;
     private readonly List<Button> boutonsDuMenu = [];
+    private readonly List<EntreeDuMenu> entreesDuMenu = [];
     private readonly TextBox champDeRecherche = new() { Height = 38, FontSize = 14, Padding = new Thickness(8, 6, 8, 6) };
     private readonly TextBlock aucunePageTrouvee = new() { Text = "Aucune page ne correspond.", FontSize = 13, Margin = new Thickness(26, 4, 16, 8), Visibility = Visibility.Collapsed };
 
@@ -102,12 +103,14 @@ public class FenetreDeLEspace : Window
         hautDuMenu.Children.Add(etiquetteDeLaRecherche);
         champDeRecherche.Margin = new Thickness(16, 0, 16, 12);
         champDeRecherche.TextChanged += (expediteur, evenement) => FiltrerLeMenu();
+        champDeRecherche.KeyDown += async (expediteur, evenement) => await QuandUneToucheEstAppuyeeDansLaRechercheAsync(evenement);
         hautDuMenu.Children.Add(champDeRecherche);
         aucunePageTrouvee.Foreground = theme.TexteDiscret;
         hautDuMenu.Children.Add(aucunePageTrouvee);
 
         foreach (EntreeDuMenu entree in MenuDeLEspace.EntreesPourLEspace(espace))
         {
+            entreesDuMenu.Add(entree);
             Button boutonDuMenu = FabriqueDeControles.Bouton(entree.Libelle, theme, estPrincipal: false);
             boutonDuMenu.HorizontalContentAlignment = HorizontalAlignment.Left;
             boutonDuMenu.BorderThickness = new Thickness(0);
@@ -154,6 +157,25 @@ public class FenetreDeLEspace : Window
                 nombreDePagesVisibles++;
         }
         aucunePageTrouvee.Visibility = nombreDePagesVisibles == 0 ? Visibility.Visible : Visibility.Collapsed;
+    }
+
+    private async Task QuandUneToucheEstAppuyeeDansLaRechercheAsync(KeyEventArgs evenement)
+    {
+        if (evenement.Key == Key.Escape)
+        {
+            champDeRecherche.Text = "";
+            evenement.Handled = true;
+            return;
+        }
+        if (evenement.Key != Key.Enter)
+            return;
+
+        evenement.Handled = true;
+        int positionDuPremierBoutonVisible = boutonsDuMenu.FindIndex(bouton => bouton.Visibility == Visibility.Visible);
+        if (positionDuPremierBoutonVisible < 0)
+            return;
+        champDeRecherche.Text = "";
+        await OuvrirDepuisLeMenuAsync(entreesDuMenu[positionDuPremierBoutonVisible]);
     }
 
     private UIElement CreerLaBarreDuHaut()
