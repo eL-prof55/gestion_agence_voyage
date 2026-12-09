@@ -89,7 +89,7 @@ public class PageDuCarburantEtDesDepenses : PageDeLEspace
         await ChargerLesDepensesAsync();
     }
 
-    private DateTime DebutDeLaPeriode() => filtreDeLaPeriode.SelectedItem as string switch
+    private DateTime DebutDeLaPeriode() => (filtreDeLaPeriode.SelectedItem as string) switch
     {
         TrenteDerniersJours => DateTime.Today.AddDays(-30),
         TroisDerniersMois => DateTime.Today.AddMonths(-3),
