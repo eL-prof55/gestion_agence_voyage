@@ -1,4 +1,5 @@
-﻿using MboaTrip.Postes.Ecrans.Profil;
+﻿using MboaTrip.Postes.Ecrans.Exports;
+using MboaTrip.Postes.Ecrans.Profil;
 using MboaTrip.Commun.Roles;
 using MboaTrip.Postes.Apparence;
 using MboaTrip.Postes.Session;
@@ -167,6 +168,9 @@ public static class MenuDeLEspace
             entrees.Add(new(LibelleSecuriteDeLAgence, (theme, navigateur) => new PageDeLaSecuriteDeLAgence(theme, navigateur)));
 
         entrees.Add(new(LibelleAssistant, (theme, navigateur) => new PageDeLAssistant(theme, navigateur)));
+        if (AutorisationsDesExports.LeRoleEstDansLaListe(role, AutorisationsDesExports.RolesQuiExportentLesVentes))
+            entrees.Add(new(LibelleExportDesVentes, (theme, navigateur) => new PageDeLExportDesVentes(theme, navigateur)));
+
         entrees.Add(new(LibelleMonProfil, (theme, navigateur) => new PageDeMonProfil(theme, navigateur)));
         entrees.Add(new(LibelleMaSecurite, (theme, navigateur) => new PageDeMaSecurite(theme, navigateur)));
 
