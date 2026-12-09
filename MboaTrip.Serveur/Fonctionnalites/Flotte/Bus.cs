@@ -4,11 +4,12 @@ namespace MboaTrip.Serveur.Fonctionnalites.Flotte;
 
 public class Bus : BaseEntity
 {
-public string Immatriculation { get; set; } = string.Empty;
-public string Marque { get; set; } = string.Empty;
-public string Modele { get; set; } = string.Empty;
-public int NombreDePlaces { get; set; }
-public int Annee { get; set; }
-public string Etat { get; set; } = "Disponible";
-public string? Description { get; set; }
+public string Immatriculation { get; set; } = "";
+public string NumeroInterne { get; set; } = "";
+public string TypeDeBus { get; set; } = "";
+public string Marque { get; set; } = "";
+public string Modele { get; set; } = "";
+public string EtatMecanique { get; set; } = "Bon";
+public string Statut { get; set; } = "Disponible";
+public string MotifDuStatut { get; set; } = "";
 }
