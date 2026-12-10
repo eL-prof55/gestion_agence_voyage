@@ -89,8 +89,26 @@ public class BaseDeDonneesMboaTrip : DbContext
     public DbSet<ReservationBillet> ReservationsDeBillets => Set<ReservationBillet>();
 public DbSet<PaiementDeBillet> PaiementsDeBillets => Set<PaiementDeBillet>();
 public DbSet<BilletEmis> BilletsEmis => Set<BilletEmis>();
+public DbSet<TraceDeFidelite> TracesDeFidelite => Set<TraceDeFidelite>();
+public DbSet<HistoriqueDesReservationsClient> HistoriquesDesReservationsClients => Set<HistoriqueDesReservationsClient>();
 protected override void OnModelCreating(ModelBuilder constructeurDuModele)
     {
+constructeurDuModele.Entity<TraceDeFidelite>(trace =>
+{
+trace.Property(t => t.TypeOperation).HasMaxLength(40);
+trace.Property(t => t.Description).HasMaxLength(300);
+trace.HasIndex(t => t.ClientId);
+trace.HasIndex(t => t.CarteDeFideliteId);
+});
+
+constructeurDuModele.Entity<HistoriqueDesReservationsClient>(historique =>
+{
+historique.Property(h => h.MontantPaye).HasColumnType("decimal(12,2)");
+historique.Property(h => h.Statut).HasMaxLength(40);
+historique.HasIndex(h => h.ClientId);
+historique.HasIndex(h => h.ReservationBilletId);
+});
+
 constructeurDuModele.Entity<ReservationBillet>(reservation =>
 {
 reservation.Property(r => r.Reference).HasMaxLength(100);
@@ -523,5 +541,6 @@ billet.HasIndex(b => b.ReservationBilletId);
         });
     }
 }
+
 
 
