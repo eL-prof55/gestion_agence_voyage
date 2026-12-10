@@ -86,7 +86,10 @@ public class BaseDeDonneesMboaTrip : DbContext
         return base.SaveChanges();
     }
 
-    protected override void OnModelCreating(ModelBuilder constructeurDuModele)
+    public DbSet<ReservationBillet> ReservationsDeBillets => Set<ReservationBillet>();
+public DbSet<PaiementDeBillet> PaiementsDeBillets => Set<PaiementDeBillet>();
+public DbSet<BilletEmis> BilletsEmis => Set<BilletEmis>();
+protected override void OnModelCreating(ModelBuilder constructeurDuModele)
     {
         constructeurDuModele.Entity<CarteDeFidelite>(carte =>
         {
@@ -493,3 +496,4 @@ public class BaseDeDonneesMboaTrip : DbContext
         });
     }
 }
+
