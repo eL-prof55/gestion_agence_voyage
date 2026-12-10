@@ -91,6 +91,33 @@ public DbSet<PaiementDeBillet> PaiementsDeBillets => Set<PaiementDeBillet>();
 public DbSet<BilletEmis> BilletsEmis => Set<BilletEmis>();
 protected override void OnModelCreating(ModelBuilder constructeurDuModele)
     {
+constructeurDuModele.Entity<ReservationBillet>(reservation =>
+{
+reservation.Property(r => r.Reference).HasMaxLength(100);
+reservation.Property(r => r.MontantTotal).HasColumnType("decimal(12,2)");
+reservation.Property(r => r.Statut).HasMaxLength(40);
+reservation.HasIndex(r => r.Reference).IsUnique();
+reservation.HasIndex(r => r.ClientId);
+reservation.HasIndex(r => r.DepartId);
+});
+
+constructeurDuModele.Entity<PaiementDeBillet>(paiement =>
+{
+paiement.Property(p => p.Montant).HasColumnType("decimal(12,2)");
+paiement.Property(p => p.ModeDePaiement).HasMaxLength(40);
+paiement.Property(p => p.Statut).HasMaxLength(40);
+paiement.Property(p => p.ReferenceTransaction).HasMaxLength(100);
+paiement.HasIndex(p => p.ReservationBilletId);
+});
+
+constructeurDuModele.Entity<BilletEmis>(billet =>
+{
+billet.Property(b => b.NumeroDeBillet).HasMaxLength(100);
+billet.Property(b => b.Statut).HasMaxLength(40);
+billet.HasIndex(b => b.NumeroDeBillet).IsUnique();
+billet.HasIndex(b => b.ReservationBilletId);
+});
+
         constructeurDuModele.Entity<CarteDeFidelite>(carte =>
         {
             carte.Property(c => c.Numero).HasMaxLength(30);
@@ -496,4 +523,5 @@ protected override void OnModelCreating(ModelBuilder constructeurDuModele)
         });
     }
 }
+
 
