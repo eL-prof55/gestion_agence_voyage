@@ -1,0 +1,13 @@
+{
+  "profiles": {
+    "MboaTrip.Serveur": {
+      "commandName": "Project",
+      "launchBrowser": true,
+      "launchUrl": "api/sante",
+      "applicationUrl": "http://localhost:5080",
+      "environmentVariables": {
+        "ASPNETCORE_ENVIRONMENT": "Development"
+      }
+    }
+  }
+}

@@ -1,0 +1,5 @@
+{
+  "AdresseDuServeur": "http://localhost:5080/",
+  "NomDuPoste": "CAISSE-01",
+  "MinutesDInactiviteAvantDeconnexion": 10
+}
